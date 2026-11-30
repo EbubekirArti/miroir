@@ -10,6 +10,10 @@ Direction artistique : un mélange de landonorris.com (lime, typographie géante
 
 Les photos d’exemple viennent du projet STRATE®.
 
+- **Site en ligne :** https://miroir-one.vercel.app
+- **Studio :** https://miroir-one.vercel.app/studio
+- **Dépôt :** https://github.com/EbubekirArti/miroir
+
 ## Technologies
 
 React 19 · Vite · Tailwind CSS 4 · GSAP 3 (ScrollTrigger, SplitText, Draggable) · Lenis · Zustand · WebGL2 (moteur maison) · exifr · @imgly/background-removal
@@ -26,6 +30,12 @@ puis ouvrir http://localhost:5190
 ## Mettre en ligne
 
 Le projet Vercel est relié à ce dépôt : chaque `git push` sur `main` redéploie automatiquement le site.
+
+```
+git add -A
+git commit -m "Ma modification"
+git push
+```
 
 ## Licence des dépendances
 
