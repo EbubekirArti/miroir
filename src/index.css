@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0A0A0A;
+  --color-ink-2: #111110;
+  --color-ink-3: #181817;
+  --color-ink-4: #222220;
+  --color-paper: #F4F4F1;
+  --color-paper-2: #E9E9E4;
+  --color-mute: #8A8A86;
+  --color-line: rgba(244, 244, 241, 0.12);
+  --color-lime: #D2FF00;
+  --color-olive: #101400;
+  --color-electric: #0016EC;
+  --color-spark: #FF5C29;
+  --color-mist: #F0F1FA;
+
+  --font-sans: "Inter Tight Variable", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.65, 0.05, 0, 1);
+  --ease-snap: cubic-bezier(0.85, 0, 0.1, 1);
+}
+
+@layer base {
+  :root { --pad: clamp(18px, 3vw, 44px); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; }
+  input[type='color'] { -webkit-appearance: none; appearance: none; border: 0; padding: 0; background: none; cursor: pointer; }
+  input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+  input[type='color']::-webkit-color-swatch { border: 0; border-radius: 999px; }
+  input[type='color']::-moz-color-swatch { border: 0; border-radius: 999px; }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+@utility serif-i {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility checker {
+  background-color: #1b1b1a;
+  background-image:
+    linear-gradient(45deg, #262624 25%, transparent 25%),
+    linear-gradient(-45deg, #262624 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #262624 75%),
+    linear-gradient(-45deg, transparent 75%, #262624 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 244, 241, 0.18) transparent;
+  &::-webkit-scrollbar { width: 8px; height: 8px; }
+  &::-webkit-scrollbar-thumb { background: rgba(244, 244, 241, 0.16); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Curseur personnalisé (bulle façon abatable) */
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+  .has-cursor input, .has-cursor textarea { cursor: text; }
+}
+
+/* Pistes de curseurs colorées */
+.track-temp { background: linear-gradient(90deg, #3a7bff, #d9d9d4 50%, #ffb21a); }
+.track-tint { background: linear-gradient(90deg, #2ecc40, #d9d9d4 50%, #e93cff); }
+.track-hue { background: linear-gradient(90deg, #ff3b30, #ffd60a 17%, #34c759 33%, #32d2e6 50%, #0a6cff 67%, #8e44ff 83%, #ff3b30); }
+.track-sat { background: linear-gradient(90deg, #8a8a86, #ff3b30); }
+.track-exp { background: linear-gradient(90deg, #000, #fff); }
+
+/* Texte vertical miroir */
+.mirror-x { transform: scaleX(-1); }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse-dot { 50% { opacity: 0.25; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes scan { 0% { top: -25%; } 50% { top: 100%; } 100% { top: -25%; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+.animate-marquee { animation: marquee var(--dur, 40s) linear infinite; }
+.animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-spin-slow { animation: none; }
+}
